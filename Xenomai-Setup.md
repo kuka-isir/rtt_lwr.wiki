@@ -34,7 +34,7 @@ make xconfig
 ```
 
 Some guidelines to configure the linux kernel : 
-
+```
 * Power management and ACPI options --> Run-time PM core functionality (Disable)
 * Power management and ACPI options --> ACPI (Advanced Configuration and Power Interface) Support --> Processor (Disable)
 * Power management and ACPI options --> CPU Frequency scaling --> CPU Frequency scaling (Disable)
@@ -55,7 +55,7 @@ Now we need to increase the amount of ressources available for Xenomai tasks, ot
 * Real-time sub-system --> Size of the private stack pool --> 1024 Kb
 * Real-time sub-system --> Size of private semaphores heap --> 48 Kb
 * Real-time sub-system --> Size of global semaphores heap --> 48 Kb
-
+```
 Save the config and close the gui.
 
 #### Compile the kernel (make debians)
