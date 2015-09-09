@@ -7,7 +7,7 @@ RTnet allows you to send and receive data with very strict constraints, in a rea
 
 First make sure your followed the [Xenomai installation instructions](https://github.com/kuka-isir/rtt_lwr/wiki/Xenomai-Setup) and you are running the Xenomai kernel (uname -a).
 
-####### Check which kernel driver you use
+###### Check which kernel driver you use
 ```
 lspci -vvv -nn | grep -C 10 Ethernet
 ```
@@ -42,14 +42,14 @@ sudo make install
 The configuration file is located by default at /usr/local/rtnet/etc/rtnet.conf
 Take a look at [this configuration file](https://github.com/kuka-isir/rtt_lwr/blob/master/lwr_scripts/config/rtnet.conf)
 
-* RT_DRIVER="rt_e1000e" is the driver we use
-* REBIND_RT_NICS="0000:05:00.0 0000:06:00.0" are the NIC addresses of the 2 cards we use for RTnet (you can check the NIC address typing 'lshw -C network' and looking at "bus info: pci@...". It is useful to have a fix master/slave config order (card1->robot, card2->Sensor for example).
-* IPADDR="192.168.100.101" is the IP of the master (your computer). ALl the slaves will send/receive to/from master IP.
-* NETMASK="255.255.255.0" . The other slave will have IPs 192.168.100.XXX.
-* RT_LOOPBACK="no". Not used now. Might be useful to use it somehow.
-* RT_PROTOCOLS="udp packet tcp" . Robot sends via UDP, ATI Sensor via TCP for config, UDP otherwise.
-* RTCAP="yes" To debug with Wireshark
-* TDMA_CYCLE="450" and TDMA_OFFSET="50" => Data from robot/ sensor takes about 350us to receive (using Wireshark).
+* **RT_DRIVER="rt_e1000e"** The driver we use
+* **REBIND_RT_NICS="0000:05:00.0 0000:06:00.0"** NIC addresses of the 2 cards we use for RTnet (you can check the NIC address typing 'lshw -C network' and looking at "bus info: pci@...". It is useful to have a fix master/slave config order (card1->robot, card2->Sensor for example).
+* **IPADDR="192.168.100.101"** IP of the master (your computer). ALl the slaves will send/receive to/from master IP.
+* **NETMASK="255.255.255.0"** The other slave will have IPs 192.168.100.XXX.
+* **RT_LOOPBACK="no"** Not used now. Might be useful to use it somehow.
+* **RT_PROTOCOLS="udp packet tcp"** Robot sends via UDP, ATI Sensor via TCP for config, UDP otherwise.
+* **RTCAP="yes"** To debug with Wireshark
+* **TDMA_CYCLE="450"** and **TDMA_OFFSET="50"** Data from robot/ sensor takes about 350us to receive (using Wireshark).
 
 #### Test
 
