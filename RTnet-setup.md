@@ -119,18 +119,15 @@ Add the following to your headers :
 And add in the CMakeLists.txt : 
 
 ```cmake
-find_package(RTnet)
-find_package(Xenomai)
-
-if(RTnet_FOUND AND NOT Xenomai_FOUND)
-  message(ERROR "RTnet cannot be used without Xenomai")
-
-if(RTnet_FOUND AND Xenomai_FOUND)
-  message(STATUS "Using RTnet")
-  include_directories(${Xenomai_INCLUDE_DIR})
-  set_property(TARGET ${target_name} APPEND PROPERTY COMPILE_DEFINITIONS HAVE_RTNET XENOMAI)
-elseif(NOT RTnet_FOUND AND Xenomai_FOUND)
-  message(WARNING "NOT using RTnet (not found)")
+if($ENV{OROCOS_TARGET} STREQUAL "xenomai")
+  find_package(RTnet)
+  if(RTnet_FOUND)
+    message(ERROR "RTnet cannot be used without Xenomai")
+  else()
+    message(STATUS "Using RTnet")
+    set_property(TARGET ${TARGET_NAME} APPEND PROPERTY COMPILE_DEFINITIONS HAVE_RTNET XENOMAI)
+    # Xenomai def is optional
+  endif()
 endif()
 ```
 
