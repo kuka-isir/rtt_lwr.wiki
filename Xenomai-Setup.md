@@ -99,12 +99,14 @@ sudo reboot
 
 ### Allow non-root users
 ```
+sudo addgroup xenomai
+sudo addgroup root xenomai
 sudo usermod -a -G xenomai $USER
 ```
 
 ### Install Xenomai libraries
 ```
-cd xenomai-2.4.6/
+cd xenomai-2.6.4/
 ./configure
 make -j$(nproc)
 sudo make install
