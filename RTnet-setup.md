@@ -122,7 +122,7 @@ And add in the CMakeLists.txt :
 ```cmake
 if($ENV{OROCOS_TARGET} STREQUAL "xenomai")
   find_package(RTnet)
-  if(RTnet_FOUND)
+  if(NOT ${RTnet_FOUND})
     message(ERROR "RTnet cannot be used without Xenomai")
   else()
     message(STATUS "Using RTnet")
