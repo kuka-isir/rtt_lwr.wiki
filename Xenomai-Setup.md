@@ -33,28 +33,51 @@ Now it's time to configure :
 make xconfig
 ```
 
-Some guidelines to configure the linux kernel : 
+Some guidelines to configure the linux kernel:
 ```
-* Power management and ACPI options --> Run-time PM core functionality (Disable)
-* Power management and ACPI options --> ACPI (Advanced Configuration and Power Interface) Support --> Processor (Disable)
-* Power management and ACPI options --> CPU Frequency scaling --> CPU Frequency scaling (Disable)
-* Power management and ACPI options --> CPU idle --> CPU idle PM support (Disable)
+Required Options:
+* Real-time sub-system
+  --> Xenomai (Enable)
+  --> Nucleus (Enable)
+* Power management and ACPI options 
+  --> Run-time PM core functionality (Disable)
+  --> ACPI (Advanced Configuration and Power Interface) Support 
+      --> Processor (Disable)
+  --> CPU Frequency scaling 
+      --> CPU Frequency scaling (Disable)
+  --> CPU idle 
+      --> CPU idle PM support (Disable)
+* Pocessor type and features 
+  --> Processor family 
+      --> Core 2/newer Xeon (if "cat /proc/cpuinfo | grep family" returns 6, set as Generic otherwise)
 
-
-* (RECOMMENDED) General setup --> Local version - append to kernel release: -xenomai-2.6.4
-* Verify you have HRT ON :  General setup --> Timers subsystem --> High Resolution Timer Support
-* (RECOMMENDED) Pocessor type and features --> Processor family --> Core 2/newer Xeon (if cat /proc/cpuinfo | grep family returns 6, Generic otherwise)
-* (OPTIONAL) Pocessor type and features --> Processor family --> SMT (Hyperthreading) scheduler support (Disable)
-* (OPTIONAL) Pocessor type and features --> Processor family --> Preemption Model --> Volontary Kernel Preemption (Desktop)
-* (OPTIONAL) Power management and ACPI options --> Memory power savings --> Intel chipset idle memory power saving driver
+Optional Options (RECOMMENDED):
+* General setup 
+  --> Local version - append to kernel release: -xenomai-2.6.4
+  --> Timers subsystem 
+      --> High Resolution Timer Support (Verify you have HRT ON)
+* Pocessor type and features 
+  --> Processor family 
+      --> SMT (Hyperthreading) scheduler support (Disable)
+      --> Preemption Model 
+          --> Voluntary Kernel Preemption (Desktop)
+* Power management and ACPI options 
+  --> Memory power savings 
+      --> Intel chipset idle memory power saving driver
 
 Now we need to increase the amount of ressources available for Xenomai tasks, otherwise we might hit the limits quickly as we add multiples components/ports etc. http://www.orocos.org/forum/orocos/orocos-users/orocos-limits-under-xenomai
 
-* Real-time sub-system --> Number of registry slots --> 4096
-* Real-time sub-system --> Size of the system heap --> 2048 Kb
-* Real-time sub-system --> Size of the private stack pool --> 1024 Kb
-* Real-time sub-system --> Size of private semaphores heap --> 48 Kb
-* Real-time sub-system --> Size of global semaphores heap --> 48 Kb
+* Real-time sub-system 
+  --> Number of registry slots 
+      --> 4096
+  --> Size of the system heap 
+      --> 2048 Kb
+  --> Size of the private stack pool 
+      --> 1024 Kb
+  --> Size of private semaphores heap 
+      --> 48 Kb
+  --> Size of global semaphores heap 
+      --> 48 Kb
 ```
 Save the config and close the gui.
 
