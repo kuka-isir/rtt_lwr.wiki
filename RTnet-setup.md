@@ -23,11 +23,21 @@ git clone https://github.com/konradb3/RTnet.git
 
 #### Installation
 
-We'll need the following options : 
-* Protocol Stack --> TCP Support (for ATI Force Sensor)
-* Drivers --> The driver you use (New Intel PRO/1000 in our case)
-* Drivers --> Loopback (optional)
-* Add-Ons --> Real-Time Capturing Support (for Wireshark debugging)
+We'll need the following options: 
+```
+* Variant 
+  --> Xenomai 2.1
+* Protocol Stack 
+  --> TCP Support (for ATI Force Sensor)
+* Drivers 
+  --> The driver you use (New Intel PRO/1000 in our case)
+  --> Loopback (optional)
+* Add-Ons 
+  --> Real-Time Capturing Support (for Wireshark debugging)
+* Examples 
+  --> RTnet Application Examples 
+      --> Enable
+```
 
 ```bash
 cd RTnet
