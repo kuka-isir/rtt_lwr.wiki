@@ -1,18 +1,21 @@
-## Tutorials
-
 First, make you have the lwr workspace loaded (```echo `source ~/lwr_ws/devel/setup.bash` >> ~/.bashrc``` and ```source ~/.bashrc```).
 
+### Orocos basics
 
-* Orocos :
+Documentation about the Orocos RealTime Toolkit (RTT) can found here :
+http://www.orocos.org/stable/documentation/rtt/v2.x/doc-xml/orocos-components-manual.html
+
+> The [orocos] Toolchain allows setup, distribution and the building of real-time software components. It is sometimes refered to as 'middleware' because it sits between the application and the Operating System. It takes care of the real-time communication and execution of software components.
+
+All components are 'deployed' using a single executable called the 'deployer'. The main deployer has the ability to load component, connect them to exchange data, start, stop, change their rate etc. To launch it just type in a terminal :
+
 ```bash
 deployer
 ```
 
 [[media/deployer.png]]
 
-In this 'deployer' you'll be able to manage all your orocos components, load them, connect them, start and stop them etc.
-
-Example :
+Example of a simple 2 components deployement :
 ```ruby
 # Let's load a built-in orocos component
 loadComponent("hello","OCL::HelloWorld") # calls the constructor
@@ -47,7 +50,7 @@ setActivity("hello",0.1,10,ORO_SCHED_OTHER)
 
 setActivity("hello2",0.2,25,ORO_SCHED_OTHER)
 
-hello.configure() # calls configureHook()
+hello.configure() # calls configureHook() - registered as an 'operation' called 'configure'
 hello.start() # calls updateHook()
 
 hello2.configure()
@@ -62,6 +65,15 @@ hello.the_buffer_port.last
 # "Hello World !"
 ```
 
+For further documentation, please refer to the official documentation.
 
-Documentation about the Orocos RealTime Toolkit (RTT) can found here :
-http://www.orocos.org/stable/documentation/rtt/v2.x/doc-xml/orocos-components-manual.html
+### Orocos - ROS bridge
+
+All the magic is done by [rtt_ros_integration](https://github.com/orocos/rtt_ros_integration).
+
+Features you can expect :
+* Transform the deployer into a ROS node (rtt_rosnode)
+* Connect an Orocos port to a ROS topic (rtt_roscomm)
+* Connect an Orocos operation to a ROS service (rtt_roscomm)
+* Map Orocos Parameters with the ROS parameter server (rtt_rosparam)
+* Get the  clock from ros (rtt_rosclock)
