@@ -18,5 +18,5 @@ Inverse Kinematics in not included in ChainUtils as there's not "perfect" soluti
 * All the chainik in [KDL](https://github.com/orocos/orocos_kinematics_dynamics/tree/master/orocos_kdl/src)
 * [Trac IK](https://bitbucket.org/traclabs/trac_ik.git) , same interface as KDL
 * Simple Jacobian transpose method
-    * Use the ChainUtils arm object to compute Jt * (K(q*-q) + D(qdot*-qdot))
+    * Use the ChainUtils arm object to compute Jt * (K(q\*-q) + D(qdot\*-qdot))
     * Write into the kuka lwr CartesianPositionCommand port some cartesian position increments, but it is not recommended as it is kuka specific.
