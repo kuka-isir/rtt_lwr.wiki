@@ -7,7 +7,7 @@
 
 > Note : If you are working on Xenomai, you need to compile the OROCOS toolchain from source to build the ```deployer-xenomai``` executable.
 
-1. Install ROS Indigo
+#### Install ROS Indigo
 
 From http://wiki.ros.org/indigo/Installation/Ubuntu.
 
@@ -19,8 +19,7 @@ sudo apt-get install -y python-rosdep python-catkin-tools ros-indigo-catkin pyth
 sudo apt-get install -y ros-indigo-desktop
 ```
 
-2. Install OROCOS 2.8
-
+#### Install OROCOS 2.8
 > Note : version 2.9 was released recently (April 2016) , but no tests have been done yet. It is soon-to-be-supported.
 
 
@@ -28,7 +27,7 @@ sudo apt-get install -y ros-indigo-desktop
 sudo apt-get install ros-indigo-orocos-toolchain ros-indigo-rtt-*
 ```
 
-3. Gazebo 7
+#### Gazebo 7
 
 From http://gazebosim.org/tutorials?tut=install_ubuntu&cat=install.
 
@@ -41,7 +40,7 @@ curl -ssL http://get.gazebosim.org | sh
 sudo apt-get install ros-indigo-gazebo7-*
 ```
 
-4. Install ROS Control
+#### Install ROS Control
 
 Just an extra feature for the whole rtt_lwr package.
 
@@ -80,7 +79,7 @@ curl https://raw.githubusercontent.com/kuka-isir/rtt_lwr/rtt_lwr-2.0/lwr_utils/c
 # Download
 wstool update -j$(nproc)
 
-# Create some extra ros messages
+# Create some extra ros messages (optional, only for ros control)
 rosrun rtt_roscomm create_rtt_msgs control_msgs
 rosrun rtt_roscomm create_rtt_msgs controller_manager_msgs
 ```
