@@ -32,14 +32,14 @@ sudo apt-get install ros-indigo-orocos-toolchain ros-indigo-rtt-*
 
 From http://gazebosim.org/tutorials?tut=install_ubuntu&cat=install.
 
+> Note : If you already have gazebo 2.2 installed, please remove it : ```sudo apt-get remove gazebo libgazebo-dev ros-indigo-gazebo-*```
+
 ```bash
 # Gazebo 7
 curl -ssL http://get.gazebosim.org | sh
 # The ros packages
 sudo apt-get install ros-indigo-gazebo7-*
 ```
-
-> Note : If you already have gazebo 2.2 installed, please remove it : ```sudo apt-get remove gazebo libgazebo-dev ros-indigo-gazebo-*```
 
 4. Install ROS Control
 
