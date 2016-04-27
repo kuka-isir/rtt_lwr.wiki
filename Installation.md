@@ -79,6 +79,10 @@ curl https://raw.githubusercontent.com/kuka-isir/rtt_lwr/rtt_lwr-2.0/lwr_utils/c
 
 # Download
 wstool update -j$(nproc)
+
+# Create some extra ros messages
+rosrun rtt_roscomm create_rtt_msgs control_msgs
+rosrun rtt_roscomm create_rtt_msgs controller_manager_msgs
 ```
 
 Get the kuka friComm.h file (description of the data passing on the ethernet port) :
