@@ -65,6 +65,8 @@ hello.the_buffer_port.last
 # "Hello World !"
 ```
 
+> Note : You can generate a simple test project with orocreate-catkin-pkg, but please prefer lwr_create_pkg
+
 For further documentation, please refer to the official documentation.
 
 ### Orocos - ROS bridge
