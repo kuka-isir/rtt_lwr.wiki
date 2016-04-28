@@ -1,6 +1,6 @@
 The main roslaunch file to deploy the components : 
 ```bash
-roslaunch lwr_utils run.launch
+roslaunch lwr_utils run.launch sim:=true ops_script:=$(rospack find lwr_utils)/scripts/utils.ops
 ```
 
 Available global functions : 
