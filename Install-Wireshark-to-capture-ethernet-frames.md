@@ -1,5 +1,7 @@
 ```bash
+# Install wireshark from the debians
 sudo apt-get install wireshark
+# Adding yourself to the wireshark group to show the eth0-N interface
 sudo dpkg-reconfigure wireshark-common
 sudo groupadd wireshark
 sudo usermod -a -G wireshark $USER
