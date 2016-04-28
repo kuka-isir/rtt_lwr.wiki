@@ -13,7 +13,7 @@ All components are 'deployed' using a single executable called the 'deployer'. T
 deployer
 ```
 
-[[media/deployer.png]]
+<img src="media/deployer.png" alt="">
 
 Example of a simple 2 components deployement :
 ```ruby
@@ -82,7 +82,7 @@ Features you can expect :
 
 ### Custom Orocos Components with Catkin
 
-Now let's build our own Orocos Component (Very simple one with no ports, operation nor properties) : 
+Now let's build our own Orocos Component (Very simple one with no ports, operation nor properties) :
 ```cpp
 #include <rtt/RTT.hpp>
 #include <rtt/TaskContext.hpp>
@@ -104,7 +104,7 @@ class MyComponent : public RTT::TaskContext
 ORO_CREATE_COMPONENT(MyComponent) //Let Orocos know how to build this component
 ```
 
-The CmakeLists.txt can look like this : 
+The CmakeLists.txt can look like this :
 
 ```cmake
 cmake_minimum_required(VERSION 2.8.3)
@@ -134,7 +134,7 @@ orocos_generate_package(INCLUDE_DIRS include)
 
 Then you can just call ```cd my_component; mkdir build ; cd build ; cmake .. && make```. This will generate in the build directory what you can expect from a ROS package : a devel directory containing all the targets (here "my_component") and a **setup.bash**.
 
-No if you ```source devel/setup.bash``` and then call ```deployer``` , Orocos will know MyComponent in its environnement : 
+No if you ```source devel/setup.bash``` and then call ```deployer``` , Orocos will know MyComponent in its environnement :
 
 ```ruby
 getComponentTypes() # You will see MyComponent !
@@ -144,10 +144,10 @@ my_component.configure()
 my_component.start()
 ```
 
-Using ```rtt_ros_integration``` you can also call : 
+Using ```rtt_ros_integration``` you can also call :
 ```
 import("rtt_rospack")
-ros.find("my_component") 
+ros.find("my_component")
 ```
 
 Orocos documentation for building components : http://www.orocos.org/wiki/orocos/toolchain/getting-started/cmake-and-building

@@ -1,3 +1,3 @@
 ## RTT LWR 2.0
 
-[[media/cart_opt.png]]
+<img src="media/cart_opt.png" alt="">
