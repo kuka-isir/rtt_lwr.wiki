@@ -65,7 +65,7 @@ hello.the_buffer_port.last
 # "Hello World !"
 ```
 
-> Note : You can generate a simple test project with orocreate-catkin-pkg, but please prefer lwr_create_pkg
+> Note : You can generate a simple test project with orocreate-catkin-pkg
 
 For further documentation, please refer to the official documentation.
 
@@ -79,3 +79,77 @@ Features you can expect :
 * Connect an Orocos operation to a ROS service (rtt_roscomm)
 * Map Orocos Parameters with the ROS parameter server (rtt_rosparam)
 * Get the  clock from ros (rtt_rosclock)
+
+### Custom Orocos Components with Catkin
+
+Now let's build our own Orocos Component (Very simple one with no ports, operation nor properties) : 
+```cpp
+#include <rtt/RTT.hpp>
+#include <rtt/TaskContext.hpp>
+#include <rtt/Component.hpp>
+#include <rtt/Logger.hpp>
+
+class MyComponent : public RTT::TaskContext
+{
+   // Constructor
+   MyComponent(const std::string& name)://That's the name you're gonna pass as first argument of "loadComponent"
+   RTT::TaskContext(name){ RTT::log(RTT::Info) << "Constructing ! " << RTT::endlog();  }
+
+   // The function called when writing my_component.configure()
+   void configureHook(){   RTT::log(RTT::Info) << "Configuring  ! " << RTT::endlog();  }
+
+   // The function called (periodically or not) when calling my_component.start()
+   void updateHook()   {   RTT::log(RTT::Info) << "Updating     ! " << RTT::endlog();  }
+};
+ORO_CREATE_COMPONENT(MyComponent) //Let Orocos know how to build this component
+```
+
+The CmakeLists.txt can look like this : 
+
+```cmake
+cmake_minimum_required(VERSION 2.8.3)
+project(my_component)
+
+find_package(catkin REQUIRED COMPONENTS
+    rtt_ros # This will automatically import all Orocos components in package.xml, and put them in ${USE_OROCOS_LIBRARIES}
+    cmake_modules
+)
+
+include_directories(
+    #include
+    ${USE_OROCOS_INCLUDE_DIRS}
+    ${CATKIN_INCLUDE_DIRS}
+)
+
+orocos_component(my_component MyComponent.cpp)
+set_property(TARGET my_component APPEND PROPERTY COMPILE_DEFINITIONS RTT_COMPONENT)
+
+target_link_libraries(my_component
+    ${USE_OROCOS_LIBRARIES}
+    ${catkin_LIBRARIES}
+)
+# orocos_install_headers(DIRECTORY include/${PROJECT_NAME})
+orocos_generate_package(INCLUDE_DIRS include)
+```
+
+Then you can just call ```cd my_component; mkdir build ; cd build ; cmake .. && make```. This will generate in the build directory what you can expect from a ROS package : a devel directory containing all the targets (here "my_component") and a **setup.bash**.
+
+No if you ```source devel/setup.bash``` and then call ```deployer``` , Orocos will know MyComponent in its environnement : 
+
+```ruby
+getComponentTypes() # You will see MyComponent !
+
+loadComponent("my_component","MyComponent")
+my_component.configure()
+my_component.start()
+```
+
+Using ```rtt_ros_integration``` you can also call : 
+```
+import("rtt_rospack")
+ros.find("my_component") 
+```
+
+Orocos documentation for building components : http://www.orocos.org/wiki/orocos/toolchain/getting-started/cmake-and-building
+
+Orocos/ROS documentation for building components easily with catkin : https://github.com/orocos/rtt_ros_integration
