@@ -1,1 +1,3 @@
-- Control Computer setup
+* Control Computer setup
+  * Xenomai 
+  * RTNet
