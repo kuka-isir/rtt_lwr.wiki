@@ -1,3 +1,7 @@
+### Installation
+
+Please follow [these installation instructions](https://github.com/kuka-isir/rtt_lwr/wiki/Installation). It will install ROS Indigo, Moveit, Gazebo7, and OROCOS
+
 # Getting started with rtt_lwr 2.0
 
 The main roslaunch file to deploy the components : 
