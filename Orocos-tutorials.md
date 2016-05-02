@@ -132,9 +132,12 @@ target_link_libraries(my_component
 orocos_generate_package(INCLUDE_DIRS include)
 ```
 
-Then you can just call ```cd my_component; mkdir build ; cd build ; cmake .. && make```. This will generate in the build directory what you can expect from a ROS package : a devel directory containing all the targets (here "my_component") and a **setup.bash**.
+Then you can just call ```cd my_component; mkdir build ; cd build ; cmake .. && make```. This will generate in the build directory what you can expect from a ROS package : a **devel/** directory containing all the targets (here "my_component") and a **setup.bash**.
 
-No if you ```source devel/setup.bash``` and then call ```deployer``` , Orocos will know MyComponent in its environnement :
+> Note : Using a [catkin workspace](http://wiki.ros.org/catkin/Tutorials/create_a_workspace), you can put all your packages in src/, build, and you'll have ../devel/setup.bash ! (here they use catkin_make, but you can use catkin build ! )
+
+
+Now if you ```source devel/setup.bash``` and then call ```deployer``` , Orocos will know MyComponent in its environnement :
 
 ```ruby
 getComponentTypes() # You will see MyComponent !
