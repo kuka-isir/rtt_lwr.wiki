@@ -80,7 +80,7 @@ JointPositionFRIOffset
 ```
 
 
-The controller uses (rtt_ros_kdl_tools::ChainUtils)[https://github.com/kuka-isir/rtt_ros_kdl_tools/blob/master/src/chain_utils.cpp] to create an "arm" object. This arm loads the robot_description from the ROS parameter server (you can use the provided launch file that helps you start everything), then create a few KDL chain, solvers etc to compute forward kinematics, jacobians etc.
+The controller uses [rtt_ros_kdl_tools::ChainUtils](https://github.com/kuka-isir/rtt_ros_kdl_tools/blob/master/src/chain_utils.cpp) to create an "arm" object. This arm loads the robot_description from the ROS parameter server (you can use the provided launch file that helps you start everything), then create a few KDL chain, solvers etc to compute forward kinematics, jacobians etc.
 
 Functions available can be found [here](https://github.com/kuka-isir/rtt_ros_kdl_tools/blob/master/include/rtt_ros_kdl_tools/chain_utils.hpp).
 
