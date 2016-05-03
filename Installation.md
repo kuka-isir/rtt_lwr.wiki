@@ -17,6 +17,11 @@ wget http://packages.ros.org/ros.key -O - | sudo apt-key add -
 sudo apt-get update
 sudo apt-get install -y python-rosdep python-catkin-tools ros-indigo-catkin python-wstool
 sudo apt-get install -y ros-indigo-desktop
+
+# Load The environment
+source /opt/ros/indigo/setup.bash
+sudo rosdep init
+rosdep update 
 ```
 
 #### Install OROCOS 2.8
