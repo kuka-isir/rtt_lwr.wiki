@@ -16,7 +16,10 @@ sudo sh -c "echo 'deb http://packages.ros.org/ros/ubuntu $(lsb_release -cs) main
 wget http://packages.ros.org/ros.key -O - | sudo apt-key add -
 sudo apt-get update
 sudo apt-get install -y python-rosdep python-catkin-tools ros-indigo-catkin python-wstool
+# ROS Desktop
 sudo apt-get install -y ros-indigo-desktop
+# MoveIt! (Optional)
+sudo apt-get install -y ros-indigo-moveit-full
 
 # Load The environment
 source /opt/ros/indigo/setup.bash
