@@ -15,3 +15,5 @@ And start controllers :
 ```
 rosrun controller_manager controller_manager start joint_state_controller joint_trajectory_controller
 ```
+
+[[media/move_it.png]]
