@@ -1,7 +1,7 @@
 As the other packages, we'll use the run.launch from lwr_utils that we duplicate in the lwr_moveit_config package for custom arguments.
 
 ```
-roslaunch lwr_moveit_config run.launch
+roslaunch lwr_moveit_config run.launch sim:=true
 ```
 
 Then you can list available ros_control controllers : 
