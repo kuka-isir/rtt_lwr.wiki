@@ -4,10 +4,14 @@ Please follow [these installation instructions](https://github.com/kuka-isir/rtt
 
 # Getting started with rtt_lwr 2.0
 
+### The main launch file
+
 In lwr_utils, you'll find the main roslaunch to deploy the components : 
 ```bash
 roslaunch lwr_utils run.launch sim:=true
 ```
+
+[[media/main_launch.png]]
 
 This uploads the ```robot description``` (tools accessible via ```load_*:=true``` arguments), the ```robot_state_publisher``` ( the ```joint_state_publisher``` is done by an orocos component called ```rtt_state_publisher```), the service to spawn the robot on gazebo and a few parameters to get the robot name, namespace, tf_prefix etc. 
 
