@@ -6,10 +6,23 @@ Please follow [these installation instructions](https://github.com/kuka-isir/rtt
 
 In lwr_utils, you'll find the main roslaunch to deploy the components : 
 ```bash
-roslaunch lwr_utils run.launch sim:=true ops_script:=$(rospack find lwr_utils)/scripts/utils.ops
+roslaunch lwr_utils run.launch sim:=true
 ```
 
-> Note : The ops script arguments is just here the utilities script utils.ops, but later it'll be your own !
+This uploads the ```robot description``` (tools accessible via ```load_*:=true``` arguments), the ```robot_state_publisher``` ( the ```joint_state_publisher``` is done by an orocos component called ```rtt_state_publisher```), the service to spawn the robot on gazebo and a few parameters to get the robot name, namespace, tf_prefix etc. 
+
+By default, this passes the **utils.ops script** that contains a bunch of useful functions to load the robot and a few components that comes with rtt_lwr. This script is located at ```$(rospack find lwr_utils)/scripts/utils.ops```. You can change the script via the **ops_script:=** argument.
+
+Later on, you're gonna pass your own customized script as argument : 
+```touch my_script.ops && nano my_script.ops```
+
+```ruby
+import("rtt_rospack")
+runScript(ros.find("lwr_utils") + "/scripts/utils.ops")
+
+# Your own functions !  
+```
+
 
 Available global functions : 
 ```bash
